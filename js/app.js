@@ -23,3 +23,6 @@ fetch('https://api.github.com/users/salikhussain593-code/repos?sort=pushed&per_p
   list.forEach(r=>{const li=document.createElement('li'),a=document.createElement('a');a.href=r.html_url;a.textContent=r.name;li.append(a,'updated '+new Date(r.pushed_at).toLocaleDateString('en-GB'));u.append(li)});
 }).catch(()=>{});
 $('#q').oninput=e=>{const v=e.target.value.trim();if(v.length>1)search(v);else $('#out').textContent='Start typing to search this page.'};
+addEventListener('scroll',()=>{const h=root.scrollHeight-innerHeight;$('#bar').style.width=(h?scrollY/h*100:0)+'%';
+  let id='';$$('section').forEach(s=>{if(s.getBoundingClientRect().top<200)id=s.id});
+  $$('nav a').forEach(a=>a.getAttribute('href')==='#'+id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))},{passive:true});
